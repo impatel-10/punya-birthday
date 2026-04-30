@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><title>A Little Corner Of The Internet Made For You</title></title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MUSIC (hidden) -->
+  <audio id="bgMusic" loop>
+    <source src="./assets/music/finding-her.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- GOLD PARTICLES -->
+  <div class="particles"></div>
+
+  <!-- INTRO SCREEN -->
+  <section id="intro" class="intro-screen">
+    <div class="intro-overlay"></div>
+
+    <div class="intro-box">
+      <p class="tiny">A little corner of the internet made for you</p>
+
+      <h1>For Punya</h1>
+
+      <p class="subline">crafted quietly, with memories ✨</p>
+
+      <div class="unlock-box">
+        <input
+          type="password"
+          id="passcode"
+          placeholder="Enter key"
+          autocomplete="off"
+        />
+
+        <button onclick="unlockSite()">Unlock</button>
+      </div>
+
+      <p id="errorText" class="error-text"></p>
+
+      <button id="enterBtn" class="enter-btn hidden" onclick="enterSite()">
+        Tap To Enter ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app" class="hidden">
+
+    <!-- FLOATING BUTTON -->
+    <button class="music-toggle" onclick="toggleMusic()" id="musicBtn">
+      🔊
+    </button>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <img
+        src="./assets/images/pic3.jpg"
+        class="hero-img"
+        alt="Punya"
+      />
+
+      <div class="hero-content">
+        <p class="eyebrow">for someone unforgettable</p>
+
+        <h1>Hello, Punya ✨</h1>
+
+        <p class="hero-quote">
+          Some people become memories.<br>
+          Some become a feeling.
+        </p>
+
+        <button class="lux-btn" onclick="scrollToSection('gift')">
+          Begin →
+        </button>
+      </div>
+    </section>
+
+    <!-- GIFT -->
+    <section id="gift" class="lux-section">
+      <div class="glass-card reveal">
+        <p class="mini-title">A little surprise</p>
+        <h2>Something Made For You 🎁</h2>
+
+        <button class="lux-btn" onclick="openPoster()">
+          Open Gift
+        </button>
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="lux-section memories">
+      <p class="mini-title">moments</p>
+      <h2>Little Pieces Of Time 📸</h2>
+
+      <div class="story-scroll reveal">
+        <img src="./assets/images/pic1.jpg">
+        <img src="./assets/images/pic2.jpg">
+        <img src="./assets/images/pic3.jpg">
+        <img src="./assets/images/pic4.jpg">
+        <img src="./assets/images/pic6.jpg">
+        <img src="./assets/images/pic7.jpg">
+        <img src="./assets/images/pic8.jpg">
+      </div>
+
+      <p class="caption">
+        some smiles deserve a permanent place in memory.
+      </p>
+    </section>
+
+    <!-- FLOWERS -->
+    <section class="lux-section">
+      <div class="glass-card reveal">
+        <p class="mini-title">for you</p>
+        <h2>Flowers That Bloom Through A Screen 🌻</h2>
+
+        <div class="flower-bloom">
+          🌹 🌷 🌻 🌸 🌺
+        </div>
+
+        <p class="caption">
+          if flowers could travel digitally,
+          these would find their way to you.
+        </p>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="letter" class="lux-section">
+      <p class="mini-title">a note</p>
+      <h2>Open When Ready 💌</h2>
+
+      <div class="envelope reveal" onclick="openLetter()">
+        ✉️
+        <span>Tap to open</span>
+      </div>
+
+      <div id="letterCard" class="letter hidden">
+        <p>
+          Hi Punnesh,<br><br>
+
+          Happy 22nd birthday 🥳<br><br>
+
+          I made this little corner of the internet because ordinary gifts didn't feel enough.<br><br>
+
+          You deserve laughter that hurts your stomach, happiness that stays, and memories that randomly make you smile years later.<br><br>
+
+          You're funny, chaotic, lovely, slightly annoying (sometimes 😂), and genuinely unforgettable.<br><br>
+
+          May this year bring you everything beautiful — because honestly, you deserve it.<br><br>
+
+          Looking forward to more fights with you 😂, more random adventures, and more moments that make us laugh until we can't breathe.<br><br>
+
+          Stay amazing.<br><br>
+
+          — XOXO ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- COMPLIMENTS -->
+    <section class="lux-section">
+      <p class="mini-title">truth</p>
+      <h2>You Are…</h2>
+
+      <div id="compliment" class="compliment reveal">
+        Beautiful ✨
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <video
+  class="lux-video reveal"
+  controls
+  poster="./assets/images/pic1.jpg"
+>
+  <source src="./assets/video/surprise.mp4" type="video/mp4">
+</video>
+
+    <!-- END -->
+    <section class="ending">
+      <h1>Happy Birthday, Punya ❤️</h1>
+      <p>You make ordinary moments feel special.</p>
+    </section>
+
+  </main>
+
+  <!-- POSTER MODAL -->
+  <div id="posterModal" class="poster-modal hidden">
+    <div class="modal-backdrop" onclick="closePoster()"></div>
+
+    <div class="poster-box">
+      <button class="close-btn" onclick="closePoster()">✕</button>
+
+      <img src="./assets/images/poster.jpg" alt="Poster">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
